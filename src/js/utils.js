@@ -22,6 +22,8 @@ const senhaInput = document.getElementById('senha');
 
 // --- Event Listeners ---
 
+
+
 // Add Enter key navigation between form fields
 if(emailInput && senhaInput) {
 	emailInput.addEventListener('keydown', (event) => {
@@ -157,7 +159,8 @@ function updateNavbar() {
 	const dashboardLink = document.getElementById('dashboard-link');
 	const userAvatar = document.getElementById('user-avatar');
 	const userName = document.getElementById('user-name');
-	
+	const logoLink = document.getElementById('logo-link');
+
 	if (session) {
 		// User is logged in
 		const userData = JSON.parse(session);
@@ -173,7 +176,9 @@ function updateNavbar() {
 			// Set avatar to first letter of username
 			userAvatar.textContent = userData.username.charAt(0).toUpperCase();
 		}
+		if(logoLink) logoLink.href = '../html/dashboard.html';
 		
+
 		console.log('Navbar updated for logged in user:', userData.username);
 	} else {
 		// User is not logged in
